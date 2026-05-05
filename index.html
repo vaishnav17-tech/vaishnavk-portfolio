@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaishnav K | Flutter Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Vaishnav K - Flutter Developer with expertise in cross-platform mobile apps, Firebase, and UI/UX design.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- FLOATING APP MOCKUPS (background decoration) -->
+    <div class="floating-apps" aria-hidden="true">
+        <div class="app-mockup app-1">
+            <div class="app-screen">
+                <div class="app-statusbar"></div>
+                <div class="app-header-bar"></div>
+                <div class="app-line w80"></div>
+                <div class="app-line w60"></div>
+                <div class="app-card-row">
+                    <div class="app-mini-card"></div>
+                    <div class="app-mini-card"></div>
+                </div>
+                <div class="app-line w90"></div>
+                <div class="app-line w40"></div>
+                <div class="app-nav-bar">
+                    <div class="app-nav-dot"></div>
+                    <div class="app-nav-dot active"></div>
+                    <div class="app-nav-dot"></div>
+                </div>
+            </div>
+        </div>
+        <div class="app-mockup app-2">
+            <div class="app-screen">
+                <div class="app-statusbar"></div>
+                <div class="app-circle-avatar"></div>
+                <div class="app-line w60 centered"></div>
+                <div class="app-line w40 centered"></div>
+                <div class="app-btn-mock"></div>
+                <div class="app-line w80"></div>
+                <div class="app-line w70"></div>
+            </div>
+        </div>
+        <div class="app-mockup app-3">
+            <div class="app-screen">
+                <div class="app-statusbar"></div>
+                <div class="app-header-bar accent"></div>
+                <div class="app-list-item"></div>
+                <div class="app-list-item"></div>
+                <div class="app-list-item"></div>
+                <div class="app-list-item"></div>
+                <div class="app-fab">+</div>
+            </div>
+        </div>
+        <div class="app-mockup app-4">
+            <div class="app-screen">
+                <div class="app-statusbar"></div>
+                <div class="app-weather-icon">☀</div>
+                <div class="app-line w50 centered"></div>
+                <div class="app-line w30 centered"></div>
+                <div class="app-card-row">
+                    <div class="app-mini-card tall"></div>
+                    <div class="app-mini-card tall"></div>
+                    <div class="app-mini-card tall"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-logo">VK</div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button id="menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div id="scroll-container">
+        <!-- HERO -->
+        <section id="hero" class="section">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <div class="hero-badge animate-in">Flutter Developer</div>
+                    <h1 class="hero-title animate-in">
+                        <span class="line">Hi, I'm</span>
+                        <span class="line gradient-text">Vaishnav K</span>
+                    </h1>
+                    <p class="hero-subtitle animate-in">Building scalable, high-performance cross-platform mobile applications with Flutter & Dart. Currently interning at SMEC Technologies.</p>
+                    <div class="hero-cta animate-in">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    </div>
+                    <div class="scroll-indicator animate-in">
+                        <div class="mouse"><div class="wheel"></div></div>
+                        <span>Scroll to explore</span>
+                    </div>
+                </div>
+                <div class="hero-image animate-in">
+                    <div class="profile-wrapper">
+                        <div class="profile-ring"></div>
+                        <div class="profile-ring ring-2"></div>
+                        <div class="profile-glow"></div>
+                        <img src="profile.jpg.jpeg" alt="Vaishnav K" class="profile-img">
+                        <div class="profile-dots">
+                            <span style="--i:0"></span>
+                            <span style="--i:1"></span>
+                            <span style="--i:2"></span>
+                            <span style="--i:3"></span>
+                            <span style="--i:4"></span>
+                            <span style="--i:5"></span>
+                            <span style="--i:6"></span>
+                            <span style="--i:7"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="section-inner">
+                <h2 class="section-title animate-in"><span class="section-num">01.</span> About Me</h2>
+                <div class="about-grid">
+                    <div class="about-text animate-in">
+                        <p>Flutter Developer with hands-on experience in building scalable, high-performance cross-platform mobile applications using <strong>Flutter</strong> and <strong>Dart</strong>.</p>
+                        <p>Proficient in <strong>Firebase Authentication</strong>, <strong>Cloud Firestore</strong>, <strong>RESTful APIs</strong>, and state management using <strong>Provider</strong>, <strong>Bloc</strong>, and <strong>GetX</strong>.</p>
+                        <p>Strong expertise in <strong>UI/UX implementation</strong>, responsive design, performance optimization, and Agile development practices.</p>
+                    </div>
+                    <div class="about-stats animate-in">
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="3">0</div>
+                            <div class="stat-label">Projects Built</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="7">0</div>
+                            <div class="stat-label">Technologies</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="1">0</div>
+                            <div class="stat-label">Certification</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section">
+            <div class="section-inner">
+                <h2 class="section-title animate-in"><span class="section-num">02.</span> Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category animate-in" data-delay="0">
+                        <div class="skill-icon">🎯</div>
+                        <h3>Languages</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Dart</span>
+                            <span class="skill-tag">Python (Basic)</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-in" data-delay="100">
+                        <div class="skill-icon">📱</div>
+                        <h3>Framework</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Flutter</span>
+                            <span class="skill-tag">Cross-Platform</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-in" data-delay="200">
+                        <div class="skill-icon">⚡</div>
+                        <h3>Backend</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Firebase Auth</span>
+                            <span class="skill-tag">Firestore</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">JSON</span>
+                            <span class="skill-tag">HTTP</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-in" data-delay="300">
+                        <div class="skill-icon">🔄</div>
+                        <h3>State Management</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Provider</span>
+                            <span class="skill-tag">GetX</span>
+                            <span class="skill-tag">Bloc</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-in" data-delay="400">
+                        <div class="skill-icon">🛠️</div>
+                        <h3>Tools</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">Android Studio</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Postman</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-in" data-delay="500">
+                        <div class="skill-icon">🎨</div>
+                        <h3>UI/UX & Web</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Material Design</span>
+                            <span class="skill-tag">Dark Mode</span>
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section">
+            <div class="section-inner">
+                <h2 class="section-title animate-in"><span class="section-num">03.</span> Experience</h2>
+                <div class="timeline">
+                    <div class="timeline-item animate-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-header">
+                                <div>
+                                    <h3>Android / Flutter Developer Intern</h3>
+                                    <p class="company">SMEC Technologies, Ernakulam</p>
+                                </div>
+                                <span class="timeline-date">Dec 2025 – Present</span>
+                            </div>
+                            <ul class="timeline-list">
+                                <li>Developed scalable Flutter modules using <strong>Dart</strong>, <strong>Firebase</strong>, and <strong>REST APIs</strong></li>
+                                <li>Implemented secure authentication using <strong>Firebase Authentication</strong></li>
+                                <li>Integrated <strong>Cloud Firestore</strong> for real-time database operations</li>
+                                <li>Designed responsive UI screens including login, dashboard, and task management modules</li>
+                                <li>Optimized application performance by minimizing widget rebuilds and improving API efficiency</li>
+                                <li>Followed <strong>Agile development</strong> methodology and Git-based version control workflows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+            <div class="section-inner">
+                <h2 class="section-title animate-in"><span class="section-num">04.</span> Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card animate-in" data-delay="0">
+                        <div class="project-glow"></div>
+                        <div class="project-header">
+                            <span class="project-icon">🌦️</span>
+                            <span class="project-tech">Flutter</span>
+                        </div>
+                        <h3>Weather App</h3>
+                        <p>Real-time weather data using Weather API for temperature and conditions. Integrated OpenStreetMap API for location-based weather visualization and mapping.</p>
+                        <div class="project-tags">
+                            <span>Weather API</span>
+                            <span>OpenStreetMap</span>
+                            <span>Dart</span>
+                        </div>
+                    </div>
+                    <div class="project-card animate-in" data-delay="150">
+                        <div class="project-glow"></div>
+                        <div class="project-header">
+                            <span class="project-icon">🛒</span>
+                            <span class="project-tech">Flutter</span>
+                        </div>
+                        <h3>E-Commerce App</h3>
+                        <p>Multi-category e-commerce application with product listing, cart, checkout flow, and order management. Firebase Auth and Firestore for secure data management.</p>
+                        <div class="project-tags">
+                            <span>Firebase</span>
+                            <span>Firestore</span>
+                            <span>Auth</span>
+                        </div>
+                    </div>
+                    <div class="project-card animate-in" data-delay="300">
+                        <div class="project-glow"></div>
+                        <div class="project-header">
+                            <span class="project-icon">🎓</span>
+                            <span class="project-tech">Flutter</span>
+                        </div>
+                        <h3>Interview Prep App</h3>
+                        <p>Complete interview preparation app with splash screen, authentication, mock exams, AI-powered chatbot for Q&A, and voice input with speech-to-text feedback.</p>
+                        <div class="project-tags">
+                            <span>AI Chatbot</span>
+                            <span>Voice Input</span>
+                            <span>Auth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="section">
+            <div class="section-inner">
+                <h2 class="section-title animate-in"><span class="section-num">05.</span> Education & Certification</h2>
+                <div class="edu-grid">
+                    <div class="edu-card animate-in">
+                        <div class="edu-icon">🎓</div>
+                        <h3>BSc Computer Science</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="edu-card animate-in" data-delay="150">
+                        <div class="edu-icon">📚</div>
+                        <h3>Flutter Development Course</h3>
+                        <p>SMEClabs</p>
+                        <span class="edu-date">Aug 2025 – Nov 2025</span>
+                    </div>
+                    <div class="edu-card animate-in" data-delay="300">
+                        <div class="edu-icon">🏆</div>
+                        <h3>Flutter Development Certification</h3>
+                        <p>SMEClabs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="section-inner contact-inner">
+                <h2 class="section-title animate-in"><span class="section-num">06.</span> Get In Touch</h2>
+                <p class="contact-text animate-in">I'm currently open to new opportunities. Feel free to reach out!</p>
+                <div class="contact-links animate-in">
+                    <a href="mailto:vmukkunnoth@gmail.com" class="contact-card">
+                        <span class="contact-icon">📧</span>
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">vmukkunnoth@gmail.com</span>
+                    </a>
+                    <a href="tel:+916282037737" class="contact-card">
+                        <span class="contact-icon">📱</span>
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">+91 6282037737</span>
+                    </a>
+                    <a href="https://linkedin.com/in/vaishnavk2004" target="_blank" class="contact-card">
+                        <span class="contact-icon">💼</span>
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">vaishnavk2004</span>
+                    </a>
+                </div>
+                <a href="mailto:vmukkunnoth@gmail.com" class="btn btn-primary btn-large animate-in">Say Hello 👋</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed & Built by <strong>Vaishnav K</strong> &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
